@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cadastro de Usuário</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+  header, nav { text-align: center; margin-bottom: 20px; }
+  nav a { margin: 0 10px; text-decoration: none; color: #2a7ae2; }
+  nav a:hover { text-decoration: underline; }
+  h1 { text-align: center; color: #333; }
+  form { max-width: 700px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+  fieldset { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; }
+  legend { font-weight: bold; padding: 0 10px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; }
+  input[type="submit"] { background-color: #2a7ae2; color: white; font-weight: bold; cursor: pointer; margin-top: 20px; border: none; }
+  input[type="submit"]:hover { background-color: #005bb5; }
+  .interativo { margin-top: 10px; font-size: 0.9em; color: #555; }
+</style>
+<script>
+function validarFormulario() {
+  const email = document.getElementById('email').value;
+  const senha = document.getElementById('senha').value;
+  if (!email.includes('@')) {
+    alert('Por favor, insira um email válido.');
+    return false;
+  }
+  if (senha.length < 6) {
+    alert('A senha deve ter pelo menos 6 caracteres.');
+    return false;
+  }
+  alert('Formulário enviado com sucesso!');
+  return true;
+}
+
+function verificarIdade() {
+  const idade = parseInt(document.getElementById('idade').value);
+  const mensagem = document.getElementById('msgIdade');
+  if (idade && idade < 18) {
+    mensagem.textContent = 'Usuários menores de 18 anos precisam de autorização dos responsáveis.';
+  } else {
+    mensagem.textContent = '';
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>Cadastro de Usuário</h1>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="projetos-sociais.html">Projetos Sociais</a>
+    <a href="cadastro.html">Cadastro</a>
+  </nav>
+</header>
+
+<main>
+  <form onsubmit="return validarFormulario()" method="post" action="/enviar">
+    <fieldset>
+      <legend>Dados Pessoais</legend>
+      <label for="nome">Nome Completo:</label>
+      <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+
+      <label for="senha">Senha:</label>
+      <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required />
+
+      <label for="idade">Idade:</label>
+      <input type="number" id="idade" name="idade" min="0" max="120" oninput="verificarIdade()" />
+
+      <div id="msgIdade" class="interativo"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dados de Contato</legend>
+      <label for="telefone">Telefone:</label>
+      <input type="tel" id="telefone" name="telefone" placeholder="(99) 99999-9999" />
+
+      <label for="endereco">Endereço:</label>
+      <textarea id="endereco" name="endereco" rows="3" placeholder="Seu endereço completo"></textarea>
+
+      <label for="cep">CEP:</label>
+      <input type="text" id="cep" name="cep" maxlength="9" placeholder="Ex: 12345-678" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferências</legend>
+      <label>Gênero:</label>
+      <input type="radio" id="masculino" name="genero" value="masculino" checked />
+      <label for="masculino">Masculino</label>
+      <input type="radio" id="feminino" name="genero" value="feminino" />
+      <label for="feminino">Feminino</label>
+      <input type="radio" id="outro" name="genero" value="outro" />
+      <label for="outro">Outro</label>
+
+      <label for="interesses">Interesses:</label>
+      <select id="interesses" name="interesses" multiple size="4">
+        <option value="tecnologia">Tecnologia</option>
+        <option value="esporte">Esporte</option>
+        <option value="musica">Música</option>
+        <option value="artes">Artes</option>
+      </select>
+    </fieldset>
+
+    <input type="submit" value="Cadastrar" />
+  </form>
+</main>
+
+<footer style="text-align:center; margin-top:40px;">
+  <p>© 2025 Automóveis - Cadastro de Usuário</p>
+</footer>
+
+</body>
+</html>
